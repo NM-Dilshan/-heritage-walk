@@ -1,4 +1,4 @@
-﻿name: Sunera Android
+name: Sunera Android
 on:
   push:
     branches: [Sunera]
@@ -39,3 +39,30 @@ jobs:
           retention-days: 7
           compression-level: 0
 
+  publish-demo:
+    if: github.ref == 'refs/heads/Sunera' && github.repository == 'NM-Dilshan/-heritage-walk'
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: HeritageWalk-Sunera-debug
+          path: output
+      - name: Publish public portfolio demo as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="sunera-demo-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          apk="HeritageWalk-Sunera.apk"
+          mv output/app-debug.apk "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+          gh release create "$tag" "$apk" "$apk.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --latest=false \
+            --title "Heritage Walk Sri Lanka | Sunera demo #$GITHUB_RUN_NUMBER" \
+            --notes "Android debug build for portfolio review. Group project. Sunera's contribution covers navigation, digital guides, nearby facilities and safety. Use test data only."
+          echo "[Download Android demo](https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk)" >> "$GITHUB_STEP_SUMMARY"
