@@ -12,7 +12,20 @@
           "package_name": "lk.heritagewalk.heritage_walk"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "117027065275-kb91ji5fc1snrpdg4ubt34699lsnmgev.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "lk.heritagewalk.heritage_walk",
+            "certificate_hash": "384dc14f7d9495e4b3efa649637e5a4711d759c4"
+          }
+        },
+        {
+          "client_id": "117027065275-raao37kk7pm07rfirb5ea1mhengd4d1u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCL4z7VQgmb9IBRz3hprsb5ykIUkVwGHtg"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "117027065275-raao37kk7pm07rfirb5ea1mhengd4d1u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
