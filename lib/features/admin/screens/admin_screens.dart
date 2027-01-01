@@ -252,7 +252,17 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
             icon: const Icon(Icons.add),
             label: const UiText('Add Place'),
           ),
-
+          if (catalog.isAdmin && !catalog.loading && catalog.error == null) ...[
+            if (catalog.places.isEmpty)
+              OutlinedButton(
+                onPressed: catalog.busy ? null : () => _seed(catalog),
+                child: const UiText('Seed original catalog (one-time setup)'),
+              ),
+            OutlinedButton(
+              onPressed: catalog.busy ? null : () => _import(catalog),
+              child: const UiText('Import All 17 Places'),
+            ),
+          ],
           const SizedBox(height: 16),
           TextField(
             decoration: InputDecoration(
